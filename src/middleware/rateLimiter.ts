@@ -1,17 +1,17 @@
-import { getKey } from '../redis/key';
-import { RateLimiterOptions } from '../types/ratelimiter.types'
-import { getRedisClient } from '../redis/client';
-import { tokenBucket } from '../algorithms/tokenbuket';
-import { slidingWindow } from '../algorithms/slidingWindow';
-import { fixedWindow } from '../algorithms/fixedWindow';
-export async function ratelimiter(options: RateLimiterOptions) {
+import { getKey } from '../redis/key.ts';
+import type { RateLimiterOptions } from '../types/ratelimiter.types.ts';
+import { getRedisClient } from '../redis/client.ts';
+import { tokenBucket } from '../algorithms/tokenbuket.ts';
+import { slidingWindow } from '../algorithms/slidingWindow.ts';
+import { fixedWindow } from '../algorithms/fixedWindow.ts';
+export function ratelimiter(options: RateLimiterOptions) {
 
     return async (req: any, res: any, next: any) => {
         try {
 
 
             const ip = req.ip;
-            const key = getKey(ip);
+            const key = getKey(ip, options.algorithm);
             const redis = await getRedisClient();
             let result;
             switch (options.algorithm) {

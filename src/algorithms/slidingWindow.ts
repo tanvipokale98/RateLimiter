@@ -1,5 +1,5 @@
-import { RedisClientType } from "redis";
-import { SlidingWindowOptions, RateLimiterResult } from "../types/ratelimiter.types";
+import type { RedisClientType } from "redis";
+import type { SlidingWindowOptions, RateLimiterResult } from "../types/ratelimiter.types.ts";
 
 export async function slidingWindow(key: string, options: SlidingWindowOptions, redis: RedisClientType): Promise<RateLimiterResult> {
 

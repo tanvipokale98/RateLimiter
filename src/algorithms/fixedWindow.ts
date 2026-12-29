@@ -1,5 +1,5 @@
-import {FixedWindowOptions,RateLimiterResult} from '../types/ratelimiter.types';
-import { RedisClientType} from 'redis'
+import type { FixedWindowOptions, RateLimiterResult } from '../types/ratelimiter.types.ts';
+import type { RedisClientType } from 'redis';
 
 export async function fixedWindow(key: string, options: FixedWindowOptions, redis: RedisClientType):Promise<RateLimiterResult>{
    
