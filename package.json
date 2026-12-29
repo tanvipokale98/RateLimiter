@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "dev": "tsx src/example.ts"
+    "dev": "tsx tests/example.ts"
   },
   "dependencies": {
     "dotenv": "^17.4.2",
